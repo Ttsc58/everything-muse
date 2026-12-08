@@ -1,0 +1,39 @@
+# GitHub Actions: run Muse Code headless on a pull request, then gate on real tests.
+# Save as .github/workflows/muse-ci.yml. Add the secret META_API_KEY.
+# Keeps the sandbox on (--disable-approval only skips prompts). Never use --yolo on shared runners.
+name: muse-review
+on:
+  pull_request:
+
+jobs:
+  muse:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # The sandbox on Linux needs bubblewrap.
+      - run: sudo apt-get update && sudo apt-get install -y bubblewrap
+
+      - name: Install Muse Code
+        run: |
+          curl -fsSL https://dev.meta.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"   # adjust if the installer reports another path
+
+      - name: Review the diff (read-only prompt)
+        env:
+          META_API_KEY: ${{ secrets.META_API_KEY }}
+        run: |
+          muse exec --disable-approval --max-model-steps 40 \
+            "Review the changes in this PR against AGENTS.md. List bugs and missing tests. Do not modify files." \
+            | tee muse-review.txt
+
+      # Exit code 0 only means the turn finished. Gate on your own checks.
+      - name: Tests
+        run: npm ci && npm test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muse-review
+          path: muse-review.txt

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tools": {
+    "web_search": { "mode": "off" },
+    "web_fetch": { "enabled": false }
+  },
+  "telemetry": { "enabled": false },
+  "tui": { "feedback_enabled": false },
+  "contributor_mode_enabled": false
+}
