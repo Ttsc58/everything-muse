@@ -24,6 +24,24 @@ A skill is a `SKILL.md` playbook (YAML frontmatter with `name` and `description`
 | [Anil-matcha/awesome-muse-connectors](https://github.com/Anil-matcha/awesome-muse-connectors) | Connector catalog, permission staging, workflow templates | Already in [09](09-community-and-resources.md) |
 | [jonathancruzate/muse-connectors](https://github.com/jonathancruzate/muse-connectors) | Production custom connectors | Already in [09](09-community-and-resources.md) |
 
+### Included skill examples
+
+The repository includes a small, adapted set of MIT-licensed examples in
+[`examples/muse-code/skills/`](../examples/muse-code/skills/), covering code review,
+atomic git commits, dated source research, PDF workflows, and prompt engineering.
+They are general workflow playbooks, not executable plugins.
+
+- [code-review](../examples/muse-code/skills/code-review/SKILL.md) — review diffs and PRs with blocking, suggestion, question, and nit labels
+- [git-commit](../examples/muse-code/skills/git-commit/SKILL.md) — stage and describe logical commits
+- [personal-research](../examples/muse-code/skills/personal-research/SKILL.md) — compare options and verify consequential claims
+- [pdf-workflow](../examples/muse-code/skills/pdf-workflow/SKILL.md) — generate, extract, manipulate, and fill PDFs
+- [prompt-engineering](../examples/muse-code/skills/prompt-engineering/SKILL.md) — evaluate and harden production prompts
+
+The examples are adapted from the
+[awesome-muse-skills catalog](https://github.com/aicodedecode/awesome-muse-skills),
+which is MIT-licensed and provides individual source links in each skill.
+Review upstream files before use and pin them to a commit if they become external dependencies.
+
 ## Connectors and MCP servers (examples)
 
 | Project | What it does |
